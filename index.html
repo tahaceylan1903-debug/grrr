@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Küçük Bir Notum Var...</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg-main: #0f0c1d;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --rose: #ff4d6d;
+            --rose-light: #ff8fa3;
+            --gold: #ffd166;
+            --text-main: #f8f9fa;
+            --text-muted: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255, 77, 109, 0.18) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.18) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 77, 109, 0.15);
+            color: var(--rose-light);
+            border: 1px solid rgba(255, 77, 109, 0.3);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Ana Özür Mektubu */
+        .letter-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 28px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .letter-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--rose-light);
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .letter-card p {
+            color: #e2e8f0;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .letter-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Açılır Sözler */
+        .promises-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        .promise-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .promise-item:hover {
+            border-color: var(--rose-light);
+            transform: translateY(-2px);
+        }
+
+        .promise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.02rem;
+        }
+
+        .promise-body {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        .promise-item.active .promise-body {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+
+        /* Karar Bölümü */
+        .decision-card {
+            text-align: center;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 36px 24px;
+            margin-top: 32px;
+        }
+
+        .decision-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            margin-bottom: 10px;
+        }
+
+        .decision-card p {
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            min-height: 65px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            color: white;
+            border: none;
+            padding: 15px 34px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.45);
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 2;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.06);
+            box-shadow: 0 12px 30px rgba(255, 77, 109, 0.65);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            border: 1px solid var(--card-border);
+            padding: 15px 28px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        /* Barışma Ekranı */
+        .celebration-card {
+            display: none;
+            text-align: center;
+            background: linear-gradient(145deg, rgba(255, 77, 109, 0.15), rgba(139, 92, 246, 0.15));
+            border: 1px solid var(--rose-light);
+            border-radius: 20px;
+            padding: 36px 24px;
+            margin-top: 32px;
+            animation: popIn 0.5s ease;
+        }
+
+        .celebration-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.9rem;
+            margin-bottom: 12px;
+        }
+
+        .celebration-card p {
+            color: #f1f5f9;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .coupon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+        }
+
+        .coupon-box {
+            background: rgba(15, 12, 29, 0.75);
+            border: 1px dashed var(--gold);
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .coupon-box small {
+            display: block;
+            color: var(--rose-light);
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .coupon-box strong {
+            font-size: 0.98rem;
+            color: white;
+            line-height: 1.4;
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="badge">💌 SANA ÖZEL BİR NOT</div>
+            <h1>Seni Üzdüğüm İçin Çok Özür Dilerim</h1>
+            <p>içimden geçenleri buraya yazmak istedimm</p>
+        </header>
+
+        <!-- Samimi Özür Metni -->
+        <div class="letter-card">
+            <h2>Canım Sevgilim,</h2>
+            <p>
+                Biliyorum bugün biraz garip entertükel çok havalı gibi geldi yazim dedim öyle davrandığım için çok özür dilerim seni kırdım ve üzdüm ne kadar pişman olduğumu bilmeni söylemek istedimm hayatımmın anlamı
+            </p>
+            <p>
+                Senin yüzünün asık olması benim bütün günümü karartıyor benim hayattaki en güzel şansım sensin ve seni üzen kişi olmak isteyeceğim en son şey Lütfen konusalım seni çok özlüyorum nolur
+            </p>
+        </div>
+
+        <!-- Tıklanabilir Sözler -->
+        <div class="promises-title">Sana Verdiğim Sözler (Tıkla & Oku)</div>
+
+        <div class="promise-item" onclick="this.classList.toggle('active')">
+            <div class="promise-header">
+                <span>✨ 1. Söz: Seni üzmicemm</span>
+                <span style="color: var(--rose-light);">+</span>
+            </div>
+            <div class="promise-body">
+                 Özür dilerim 
+            </div>
+        </div>
+
+        <div class="promise-item" onclick="this.classList.toggle('active')">
+            <div class="promise-header">
+                <span>🤍 2. Söz: Gülüşünü Geri Getireceğim</span>
+                <span style="color: var(--rose-light);">+</span>
+            </div>
+            <div class="promise-body">
+                Bugün ve bundan sonraki her gün o çok sevdiğim gülüşünü yeniden görmek için ne gerekiyorsa yapiicaammm askilettamm
+            </div>
+        </div>
+
+        <!-- Karar Kutusu -->
+        <div class="decision-card" id="decisionCard">
+            <h3>Beni Affeder Misin?</h3>
+            <p>söz veriyorum bir daha böyle davranmicam</p>
+            <div class="btn-container">
+                <button class="btn-yes" onclick="acceptApology()">Evet, Affettim ❤️</button>
+                <button class="btn-no" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">Hâlâ Kızgınım</button>
+            </div>
+        </div>
+
+        <!-- Affedince Açılan Kutlama -->
+        <div class="celebration-card" id="celebrationCard">
+            <h2>İyi Ki Varsın, Seni Çok Seviyorum! ❤️</h2>
+            <p>Beni affettiğin için dünyalar benim olduuu İşte barışma hediyesi olarak istediğin zaman kullanabileceğin telafi kuponlarınıı GOYUYORUM</p>
+            
+            <div class="coupon-grid">
+                <div class="coupon-box">
+                    <small>KUPON #1</small>
+                    <strong>İstediğin Yerde Kahve & Tatlı Ismarlama Hakkı</strong>
+                </div>
+                <div class="coupon-box">
+                    <small>KUPON #2</small>
+                    <strong>Sınırsız Naz Çekme & Özür Dileme Hakkı</strong>
+                </div>
+                <div class="coupon-box">
+                    <small>KUPON #3</small>
+                    <strong>Senin Seçtiğin Film / Dizi Gecesi</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+        const phrases = [
+            "Emin misin? 🥺",
+            "Hadi ama küs kalmayalım...",
+            "Bak bu buton kaçıyor 😜",
+            "Sadece pembe buton çalışıyor ❤️",
+            "Lütfen affet artık 🙏"
+        ];
+
+        function moveButton() {
+            const btn = document.getElementById("noBtn");
+            const x = Math.random() * 200 - 100;
+            const y = Math.random() * 120 - 60;
+            
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+            btn.innerText = phrases[count % phrases.length];
+            count++;
+        }
+
+        function acceptApology() {
+            document.getElementById("decisionCard").style.display = "none";
+            document.getElementById("celebrationCard").style.display = "block";
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
